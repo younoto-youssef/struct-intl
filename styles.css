@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-steel: var(--steel);
+  --color-platinum: var(--platinum);
+  --color-amber-deep: var(--amber-deep);
+  --color-grid-line: var(--grid-line);
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Deep navy industrial palette */
+  --background: oklch(0.18 0.03 260);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.22 0.035 260);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.22 0.035 260);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.60 0.22 27); /* logo red */
+  --primary-foreground: oklch(0.97 0.005 250);
+  --secondary: oklch(0.30 0.035 258);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.27 0.03 258);
+  --muted-foreground: oklch(0.72 0.02 255);
+  --accent: oklch(0.60 0.22 27);
+  --accent-foreground: oklch(0.97 0.005 250);
+  --destructive: oklch(0.60 0.22 27);
+  --destructive-foreground: oklch(0.97 0.005 250);
+  --border: oklch(0.32 0.03 258);
+  --input: oklch(0.30 0.035 258);
+  --ring: oklch(0.60 0.22 27);
+
+  --steel: oklch(0.45 0.04 258);
+  --platinum: oklch(0.97 0.005 250);
+  --amber-deep: oklch(0.48 0.20 27);
+  --grid-line: oklch(0.32 0.03 258 / 0.6);
+}
+
+.dark {
+  --background: oklch(0.18 0.03 260);
+  --foreground: oklch(0.97 0.005 250);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  .font-mono { font-family: var(--font-mono); }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-grid-fine {
+    background-image:
+      linear-gradient(to right, oklch(0.32 0.03 258 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.32 0.03 258 / 0.35) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .text-balance { text-wrap: balance; }
+  .gradient-amber {
+    background: linear-gradient(135deg, oklch(0.60 0.22 27), oklch(0.48 0.20 27));
+  }
+  .gradient-amber:hover {
+    background: linear-gradient(135deg, oklch(0.55 0.22 27), oklch(0.42 0.20 27));
+  }
+  .glass-card {
+    background: linear-gradient(180deg, oklch(0.24 0.035 260 / 0.7), oklch(0.20 0.03 260 / 0.7));
+    backdrop-filter: blur(8px);
+    border: 1px solid oklch(0.32 0.03 258 / 0.8);
+  }
+  .hover-lift {
+    transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 20px 40px -20px oklch(0.60 0.22 27 / 0.35);
+  }
+  .text-amber-deep { color: var(--color-amber-deep); }
+}
+
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap;
+  src: local("Inter"); }
